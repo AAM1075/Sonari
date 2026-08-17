@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://cgrutu01shw4q"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_713pn"]
+bg_color = Color(0.1254902, 0.1254902, 0.1254902, 0.7529412)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.1764706, 0.14901961, 0.23529412, 0.39215687)
+border_blend = true
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="SongItem" type="Control" unique_id=105478074]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BackgroundPanel" type="Panel" parent="." unique_id=452397580]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 75.0
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_713pn")

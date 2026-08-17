@@ -1,0 +1,254 @@
+[gd_scene format=3 uid="uid://dopc3rm4ah3ax"]
+
+[ext_resource type="FontFile" uid="uid://bw1ciyhjt63d3" path="res://Fonts/Inter/Inter-VariableFont_opsz,wght.ttf" id="2_kwna6"]
+
+[sub_resource type="Gradient" id="Gradient_amuda"]
+colors = PackedColorArray(0.05882353, 0.039215688, 0.11764706, 1, 0.13725491, 0.078431375, 0.11764706, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_s01ql"]
+gradient = SubResource("Gradient_amuda")
+fill_from = Vector2(1, 1)
+fill_to = Vector2(0, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wumv8"]
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_wumv8"]
+size = Vector2(72, 72)
+
+[sub_resource type="LabelSettings" id="LabelSettings_kwna6"]
+font = ExtResource("2_kwna6")
+font_size = 32
+
+[sub_resource type="LabelSettings" id="LabelSettings_6qg4f"]
+font = ExtResource("2_kwna6")
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_kwna6"]
+color = Color(0.1254902, 0.1254902, 0.1254902, 0.7529412)
+grow_begin = -48.0
+grow_end = -48.0
+thickness = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6qg4f"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_1cpao"]
+size = Vector2(90, 90)
+
+[sub_resource type="LabelSettings" id="LabelSettings_algo0"]
+font = ExtResource("2_kwna6")
+font_size = 20
+font_color = Color(0, 1, 1, 1)
+
+[node name="MusicPlayer" type="Control" unique_id=153560869]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BackgroundColorPanel" type="TextureRect" parent="." unique_id=973928682]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_s01ql")
+
+[node name="SongList" type="ScrollContainer" parent="." unique_id=1866221128]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 209.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="SongList" unique_id=1685838074]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+offset_transform_position = Vector2(0, 125)
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="SongList/MarginContainer" unique_id=2126329036]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 12
+
+[node name="SongItem" type="VBoxContainer" parent="SongList/MarginContainer/VBoxContainer" unique_id=1624603114]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="SongInfoBox" type="HBoxContainer" parent="SongList/MarginContainer/VBoxContainer/SongItem" unique_id=1972813858]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="PanelContainer" type="PanelContainer" parent="SongList/MarginContainer/VBoxContainer/SongItem/SongInfoBox" unique_id=1864720289]
+clip_children = 1
+custom_minimum_size = Vector2(72, 72)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_wumv8")
+
+[node name="Icon" type="TextureRect" parent="SongList/MarginContainer/VBoxContainer/SongItem/SongInfoBox/PanelContainer" unique_id=909768616]
+layout_mode = 2
+texture = SubResource("PlaceholderTexture2D_wumv8")
+
+[node name="SongDetails" type="VBoxContainer" parent="SongList/MarginContainer/VBoxContainer/SongItem/SongInfoBox" unique_id=1321441377]
+layout_mode = 2
+alignment = 1
+
+[node name="Title" type="Label" parent="SongList/MarginContainer/VBoxContainer/SongItem/SongInfoBox/SongDetails" unique_id=923311746]
+layout_mode = 2
+text = "<SONG TITLE>"
+label_settings = SubResource("LabelSettings_kwna6")
+vertical_alignment = 1
+
+[node name="AuthorAndLength" type="Label" parent="SongList/MarginContainer/VBoxContainer/SongItem/SongInfoBox/SongDetails" unique_id=1577707356]
+layout_mode = 2
+text = "<AUTHOR> | 00:00:00"
+label_settings = SubResource("LabelSettings_6qg4f")
+vertical_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="SongList/MarginContainer/VBoxContainer/SongItem" unique_id=1845052348]
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxLine_kwna6")
+
+[node name="PanelTabs" type="Control" parent="." unique_id=2128199729]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 18.0
+offset_bottom = -1071.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelTabsBar" type="HBoxContainer" parent="PanelTabs" unique_id=1790458538]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 18.0
+offset_bottom = 110.0
+grow_horizontal = 2
+theme_override_constants/separation = 64
+alignment = 1
+
+[node name="LibraryButton" type="Button" parent="PanelTabs/PanelTabsBar" unique_id=1428124550]
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_6qg4f")
+icon = SubResource("PlaceholderTexture2D_1cpao")
+
+[node name="Label" type="Label" parent="PanelTabs/PanelTabsBar/LibraryButton" unique_id=1234842095]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -33.5
+offset_right = 33.5
+offset_bottom = 25.0
+grow_horizontal = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 96)
+text = "Library"
+label_settings = SubResource("LabelSettings_algo0")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PlaylistsButton" type="Button" parent="PanelTabs/PanelTabsBar" unique_id=540408394]
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_6qg4f")
+icon = SubResource("PlaceholderTexture2D_1cpao")
+
+[node name="Label" type="Label" parent="PanelTabs/PanelTabsBar/PlaylistsButton" unique_id=1467622985]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -33.5
+offset_right = 33.5
+offset_bottom = 25.0
+grow_horizontal = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 96)
+text = "Playlists"
+label_settings = SubResource("LabelSettings_algo0")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SearchButton" type="Button" parent="PanelTabs/PanelTabsBar" unique_id=900261758]
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_6qg4f")
+icon = SubResource("PlaceholderTexture2D_1cpao")
+
+[node name="Label" type="Label" parent="PanelTabs/PanelTabsBar/SearchButton" unique_id=1882978082]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -33.5
+offset_right = 33.5
+offset_bottom = 25.0
+grow_horizontal = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 96)
+text = "Search"
+label_settings = SubResource("LabelSettings_algo0")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SettingsButton" type="Button" parent="PanelTabs/PanelTabsBar" unique_id=135910879]
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_6qg4f")
+icon = SubResource("PlaceholderTexture2D_1cpao")
+
+[node name="Label" type="Label" parent="PanelTabs/PanelTabsBar/SettingsButton" unique_id=196529076]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -33.5
+offset_right = 33.5
+offset_bottom = 25.0
+grow_horizontal = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 96)
+text = "Settings"
+label_settings = SubResource("LabelSettings_algo0")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DividerLine" type="ColorRect" parent="PanelTabs" unique_id=1037768990]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 66.0
+offset_top = 8.0
+offset_right = -64.0
+offset_bottom = 12.0
+grow_horizontal = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 150)
+color = Color(0.1254902, 0.1254902, 0.1254902, 0.7529412)
+
+[node name="SelectedTabLine" type="ColorRect" parent="PanelTabs" unique_id=20860827]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 66.0
+offset_top = 8.0
+offset_right = -530.0
+offset_bottom = 12.0
+grow_horizontal = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 150)
+color = Color(0, 1, 1, 1)
