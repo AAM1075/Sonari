@@ -11,13 +11,11 @@ config_version=5
 [application]
 
 config/name="Sonari"
+run/main_scene="uid://dopc3rm4ah3ax"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 run/low_processor_mode=true
+run/low_processor_mode_sleep_usec=8333
 config/icon="res://icon.svg"
-
-[debug]
-
-settings/stdout/print_fps=true
 
 [display]
 
@@ -36,7 +34,7 @@ naming/scene_name_casing=1
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/TextureRectRounded/plugin.cfg")
+enabled=PackedStringArray()
 
 [physics]
 

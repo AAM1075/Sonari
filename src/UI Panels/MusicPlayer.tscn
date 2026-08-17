@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://dopc3rm4ah3ax"]
 
+[ext_resource type="Script" uid="uid://dxxir6yn8mi83" path="res://Scripts/FPSCounter.gd" id="2_6qg4f"]
 [ext_resource type="FontFile" uid="uid://bw1ciyhjt63d3" path="res://Fonts/Inter/Inter-VariableFont_opsz,wght.ttf" id="2_kwna6"]
 
 [sub_resource type="Gradient" id="Gradient_amuda"]
@@ -252,3 +253,10 @@ grow_horizontal = 2
 offset_transform_enabled = true
 offset_transform_position = Vector2(0, 150)
 color = Color(0, 1, 1, 1)
+
+[node name="Label" type="Label" parent="." unique_id=1941419328]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+text = "FPS: 0"
+script = ExtResource("2_6qg4f")
