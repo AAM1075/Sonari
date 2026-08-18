@@ -6,12 +6,16 @@
 [ext_resource type="Texture2D" uid="uid://clax70y5ufek3" path="res://Icons/Library1_90px.svg" id="3_3hi3x"]
 [ext_resource type="Texture2D" uid="uid://dghl2cpk2hsua" path="res://Icons/Playlists_90px.svg" id="3_hw3uy"]
 [ext_resource type="Texture2D" uid="uid://1t5v6tmpnn31" path="res://Icons/Search1_90px.svg" id="5_3hi3x"]
+[ext_resource type="Script" uid="uid://gebwm07afs7m" path="res://Scripts/TabController.gd" id="7_3hi3x"]
+[ext_resource type="Script" uid="uid://b83q0k5k8t3i1" path="res://Scripts/IntroFade.gd" id="8_05dg6"]
 
 [sub_resource type="Gradient" id="Gradient_amuda"]
 colors = PackedColorArray(0.05882353, 0.039215688, 0.11764706, 1, 0.13725491, 0.078431375, 0.11764706, 1)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_s01ql"]
 gradient = SubResource("Gradient_amuda")
+width = 32
+height = 32
 fill_from = Vector2(1, 1)
 fill_to = Vector2(0, 0)
 
@@ -20,6 +24,7 @@ colors = PackedColorArray(0, 0.28235295, 0.28235295, 1, 1, 1, 1, 0)
 
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_hw3uy"]
 gradient = SubResource("Gradient_hw3uy")
+width = 32
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wumv8"]
 corner_radius_top_left = 8
@@ -43,10 +48,12 @@ thickness = 2
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6qg4f"]
 bg_color = Color(0.6, 0.6, 0.6, 0)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3hi3x"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
 [sub_resource type="LabelSettings" id="LabelSettings_algo0"]
 font = ExtResource("2_kwna6")
 font_size = 20
-font_color = Color(0, 1, 1, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_hw3uy"]
 font = ExtResource("2_kwna6")
@@ -61,7 +68,6 @@ font_color = Color(0.7529412, 0.7529412, 0.7529412, 1)
 [sub_resource type="LabelSettings" id="LabelSettings_05dg6"]
 font = ExtResource("2_kwna6")
 font_size = 20
-font_color = Color(0.7529412, 0.7529412, 0.7529412, 1)
 
 [node name="MusicPlayer" type="Control" unique_id=153560869]
 layout_mode = 3
@@ -173,9 +179,10 @@ theme_override_constants/separation = 64
 alignment = 1
 
 [node name="LibraryButton" type="Button" parent="PanelTabs/PanelTabsBar" unique_id=1428124550]
-self_modulate = Color(0, 1, 1, 1)
 layout_mode = 2
 theme_override_styles/normal = SubResource("StyleBoxFlat_6qg4f")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_3hi3x")
+theme_override_styles/hover = SubResource("StyleBoxFlat_3hi3x")
 icon = ExtResource("3_3hi3x")
 icon_alignment = 1
 
@@ -199,6 +206,8 @@ vertical_alignment = 1
 self_modulate = Color(0.7529412, 0.7529412, 0.7529412, 1)
 layout_mode = 2
 theme_override_styles/normal = SubResource("StyleBoxFlat_6qg4f")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_3hi3x")
+theme_override_styles/hover = SubResource("StyleBoxFlat_3hi3x")
 icon = ExtResource("3_hw3uy")
 icon_alignment = 1
 
@@ -222,6 +231,8 @@ vertical_alignment = 1
 self_modulate = Color(0.7529412, 0.7529412, 0.7529412, 1)
 layout_mode = 2
 theme_override_styles/normal = SubResource("StyleBoxFlat_6qg4f")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_3hi3x")
+theme_override_styles/hover = SubResource("StyleBoxFlat_3hi3x")
 icon = ExtResource("5_3hi3x")
 icon_alignment = 1
 
@@ -245,6 +256,8 @@ vertical_alignment = 1
 self_modulate = Color(0.7529412, 0.7529412, 0.7529412, 1)
 layout_mode = 2
 theme_override_styles/normal = SubResource("StyleBoxFlat_6qg4f")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_3hi3x")
+theme_override_styles/hover = SubResource("StyleBoxFlat_3hi3x")
 icon = ExtResource("2_1cpao")
 icon_alignment = 1
 
@@ -266,26 +279,37 @@ vertical_alignment = 1
 
 [node name="DividerLine" type="ColorRect" parent="PanelTabs" unique_id=1037768990]
 layout_mode = 1
-anchors_preset = 10
-anchor_right = 1.0
-offset_left = 66.0
-offset_top = 8.0
-offset_right = -64.0
-offset_bottom = 12.0
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -288.0
+offset_top = -2.0
+offset_right = 291.0
+offset_bottom = 2.0
 grow_horizontal = 2
+grow_vertical = 2
 offset_transform_enabled = true
-offset_transform_position = Vector2(0, 150)
+offset_transform_position = Vector2(0, 64)
 color = Color(0.1254902, 0.1254902, 0.1254902, 0.7529412)
 
 [node name="SelectedTabLine" type="ColorRect" parent="PanelTabs" unique_id=20860827]
-layout_mode = 1
-anchors_preset = 10
-anchor_right = 1.0
-offset_left = 66.0
-offset_top = 8.0
-offset_right = -548.0
-offset_bottom = 12.0
-grow_horizontal = 2
-offset_transform_enabled = true
-offset_transform_position = Vector2(0, 150)
+layout_mode = 0
+offset_left = 72.0
+offset_top = 158.0
+offset_right = 174.0
+offset_bottom = 162.0
 color = Color(0, 1, 1, 1)
+script = ExtResource("7_3hi3x")
+
+[node name="IntroFade" type="ColorRect" parent="." unique_id=1398223296]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+script = ExtResource("8_05dg6")
