@@ -1,7 +1,11 @@
 [gd_scene format=3 uid="uid://dopc3rm4ah3ax"]
 
-[ext_resource type="Script" uid="uid://dxxir6yn8mi83" path="res://Scripts/FPSCounter.gd" id="2_6qg4f"]
+[ext_resource type="Texture2D" uid="uid://h7qn78uueo18" path="res://Icons/Settings_90px.svg" id="2_1cpao"]
+[ext_resource type="Texture2D" uid="uid://enqqr4p5vc7p" path="res://Icons/Library_90px.svg" id="2_hw3uy"]
 [ext_resource type="FontFile" uid="uid://bw1ciyhjt63d3" path="res://Fonts/Inter/Inter-VariableFont_opsz,wght.ttf" id="2_kwna6"]
+[ext_resource type="Texture2D" uid="uid://clax70y5ufek3" path="res://Icons/Library1_90px.svg" id="3_3hi3x"]
+[ext_resource type="Texture2D" uid="uid://dghl2cpk2hsua" path="res://Icons/Playlists_90px.svg" id="3_hw3uy"]
+[ext_resource type="Texture2D" uid="uid://1t5v6tmpnn31" path="res://Icons/Search1_90px.svg" id="5_3hi3x"]
 
 [sub_resource type="Gradient" id="Gradient_amuda"]
 colors = PackedColorArray(0.05882353, 0.039215688, 0.11764706, 1, 0.13725491, 0.078431375, 0.11764706, 1)
@@ -11,14 +15,17 @@ gradient = SubResource("Gradient_amuda")
 fill_from = Vector2(1, 1)
 fill_to = Vector2(0, 0)
 
+[sub_resource type="Gradient" id="Gradient_hw3uy"]
+colors = PackedColorArray(0, 0.28235295, 0.28235295, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_hw3uy"]
+gradient = SubResource("Gradient_hw3uy")
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wumv8"]
 corner_radius_top_left = 8
 corner_radius_top_right = 8
 corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
-
-[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_wumv8"]
-size = Vector2(72, 72)
 
 [sub_resource type="LabelSettings" id="LabelSettings_kwna6"]
 font = ExtResource("2_kwna6")
@@ -36,13 +43,25 @@ thickness = 2
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6qg4f"]
 bg_color = Color(0.6, 0.6, 0.6, 0)
 
-[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_1cpao"]
-size = Vector2(90, 90)
-
 [sub_resource type="LabelSettings" id="LabelSettings_algo0"]
 font = ExtResource("2_kwna6")
 font_size = 20
 font_color = Color(0, 1, 1, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_hw3uy"]
+font = ExtResource("2_kwna6")
+font_size = 20
+font_color = Color(0.7529412, 0.7529412, 0.7529412, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_3hi3x"]
+font = ExtResource("2_kwna6")
+font_size = 20
+font_color = Color(0.7529412, 0.7529412, 0.7529412, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_05dg6"]
+font = ExtResource("2_kwna6")
+font_size = 20
+font_color = Color(0.7529412, 0.7529412, 0.7529412, 1)
 
 [node name="MusicPlayer" type="Control" unique_id=153560869]
 layout_mode = 3
@@ -86,41 +105,50 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 theme_override_constants/separation = 12
 
-[node name="SongItem" type="VBoxContainer" parent="SongList/MarginContainer/VBoxContainer" unique_id=1624603114]
+[node name="SongItem" type="TextureRect" parent="SongList/MarginContainer/VBoxContainer" unique_id=1012089239]
+custom_minimum_size = Vector2(0, 72)
 layout_mode = 2
+texture = SubResource("GradientTexture1D_hw3uy")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="SongList/MarginContainer/VBoxContainer/SongItem" unique_id=1624603114]
+layout_mode = 0
+offset_right = 656.0
+offset_bottom = 82.0
 theme_override_constants/separation = 6
 
-[node name="SongInfoBox" type="HBoxContainer" parent="SongList/MarginContainer/VBoxContainer/SongItem" unique_id=1972813858]
+[node name="SongInfoBox" type="HBoxContainer" parent="SongList/MarginContainer/VBoxContainer/SongItem/VBoxContainer" unique_id=1972813858]
 layout_mode = 2
 theme_override_constants/separation = 24
 
-[node name="PanelContainer" type="PanelContainer" parent="SongList/MarginContainer/VBoxContainer/SongItem/SongInfoBox" unique_id=1864720289]
+[node name="PanelContainer" type="PanelContainer" parent="SongList/MarginContainer/VBoxContainer/SongItem/VBoxContainer/SongInfoBox" unique_id=1864720289]
 clip_children = 1
 custom_minimum_size = Vector2(72, 72)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_wumv8")
 
-[node name="Icon" type="TextureRect" parent="SongList/MarginContainer/VBoxContainer/SongItem/SongInfoBox/PanelContainer" unique_id=909768616]
+[node name="Icon" type="TextureRect" parent="SongList/MarginContainer/VBoxContainer/SongItem/VBoxContainer/SongInfoBox/PanelContainer" unique_id=909768616]
+self_modulate = Color(0.7529412, 0.7529412, 0.7529412, 1)
 layout_mode = 2
-texture = SubResource("PlaceholderTexture2D_wumv8")
+texture = ExtResource("2_hw3uy")
+expand_mode = 1
 
-[node name="SongDetails" type="VBoxContainer" parent="SongList/MarginContainer/VBoxContainer/SongItem/SongInfoBox" unique_id=1321441377]
+[node name="SongDetails" type="VBoxContainer" parent="SongList/MarginContainer/VBoxContainer/SongItem/VBoxContainer/SongInfoBox" unique_id=1321441377]
 layout_mode = 2
 alignment = 1
 
-[node name="Title" type="Label" parent="SongList/MarginContainer/VBoxContainer/SongItem/SongInfoBox/SongDetails" unique_id=923311746]
+[node name="Title" type="Label" parent="SongList/MarginContainer/VBoxContainer/SongItem/VBoxContainer/SongInfoBox/SongDetails" unique_id=923311746]
 layout_mode = 2
 text = "<SONG TITLE>"
 label_settings = SubResource("LabelSettings_kwna6")
 vertical_alignment = 1
 
-[node name="AuthorAndLength" type="Label" parent="SongList/MarginContainer/VBoxContainer/SongItem/SongInfoBox/SongDetails" unique_id=1577707356]
+[node name="AuthorAndLength" type="Label" parent="SongList/MarginContainer/VBoxContainer/SongItem/VBoxContainer/SongInfoBox/SongDetails" unique_id=1577707356]
 layout_mode = 2
 text = "<AUTHOR> | 00:00:00"
 label_settings = SubResource("LabelSettings_6qg4f")
 vertical_alignment = 1
 
-[node name="HSeparator" type="HSeparator" parent="SongList/MarginContainer/VBoxContainer/SongItem" unique_id=1845052348]
+[node name="HSeparator" type="HSeparator" parent="SongList/MarginContainer/VBoxContainer/SongItem/VBoxContainer" unique_id=1845052348]
 layout_mode = 2
 theme_override_styles/separator = SubResource("StyleBoxLine_kwna6")
 
@@ -145,9 +173,11 @@ theme_override_constants/separation = 64
 alignment = 1
 
 [node name="LibraryButton" type="Button" parent="PanelTabs/PanelTabsBar" unique_id=1428124550]
+self_modulate = Color(0, 1, 1, 1)
 layout_mode = 2
 theme_override_styles/normal = SubResource("StyleBoxFlat_6qg4f")
-icon = SubResource("PlaceholderTexture2D_1cpao")
+icon = ExtResource("3_3hi3x")
+icon_alignment = 1
 
 [node name="Label" type="Label" parent="PanelTabs/PanelTabsBar/LibraryButton" unique_id=1234842095]
 layout_mode = 1
@@ -166,9 +196,11 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="PlaylistsButton" type="Button" parent="PanelTabs/PanelTabsBar" unique_id=540408394]
+self_modulate = Color(0.7529412, 0.7529412, 0.7529412, 1)
 layout_mode = 2
 theme_override_styles/normal = SubResource("StyleBoxFlat_6qg4f")
-icon = SubResource("PlaceholderTexture2D_1cpao")
+icon = ExtResource("3_hw3uy")
+icon_alignment = 1
 
 [node name="Label" type="Label" parent="PanelTabs/PanelTabsBar/PlaylistsButton" unique_id=1467622985]
 layout_mode = 1
@@ -182,14 +214,16 @@ grow_horizontal = 2
 offset_transform_enabled = true
 offset_transform_position = Vector2(0, 96)
 text = "Playlists"
-label_settings = SubResource("LabelSettings_algo0")
+label_settings = SubResource("LabelSettings_hw3uy")
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="SearchButton" type="Button" parent="PanelTabs/PanelTabsBar" unique_id=900261758]
+self_modulate = Color(0.7529412, 0.7529412, 0.7529412, 1)
 layout_mode = 2
 theme_override_styles/normal = SubResource("StyleBoxFlat_6qg4f")
-icon = SubResource("PlaceholderTexture2D_1cpao")
+icon = ExtResource("5_3hi3x")
+icon_alignment = 1
 
 [node name="Label" type="Label" parent="PanelTabs/PanelTabsBar/SearchButton" unique_id=1882978082]
 layout_mode = 1
@@ -203,14 +237,16 @@ grow_horizontal = 2
 offset_transform_enabled = true
 offset_transform_position = Vector2(0, 96)
 text = "Search"
-label_settings = SubResource("LabelSettings_algo0")
+label_settings = SubResource("LabelSettings_3hi3x")
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="SettingsButton" type="Button" parent="PanelTabs/PanelTabsBar" unique_id=135910879]
+self_modulate = Color(0.7529412, 0.7529412, 0.7529412, 1)
 layout_mode = 2
 theme_override_styles/normal = SubResource("StyleBoxFlat_6qg4f")
-icon = SubResource("PlaceholderTexture2D_1cpao")
+icon = ExtResource("2_1cpao")
+icon_alignment = 1
 
 [node name="Label" type="Label" parent="PanelTabs/PanelTabsBar/SettingsButton" unique_id=196529076]
 layout_mode = 1
@@ -224,7 +260,7 @@ grow_horizontal = 2
 offset_transform_enabled = true
 offset_transform_position = Vector2(0, 96)
 text = "Settings"
-label_settings = SubResource("LabelSettings_algo0")
+label_settings = SubResource("LabelSettings_05dg6")
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -247,16 +283,9 @@ anchors_preset = 10
 anchor_right = 1.0
 offset_left = 66.0
 offset_top = 8.0
-offset_right = -530.0
+offset_right = -548.0
 offset_bottom = 12.0
 grow_horizontal = 2
 offset_transform_enabled = true
 offset_transform_position = Vector2(0, 150)
 color = Color(0, 1, 1, 1)
-
-[node name="Label" type="Label" parent="." unique_id=1941419328]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 23.0
-text = "FPS: 0"
-script = ExtResource("2_6qg4f")
